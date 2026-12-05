@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not Found" description="The page you requested could not be found.">
+  <h1>404 — Page not found</h1>
+  <p style="color: var(--fg-muted);">
+    That page doesn't exist or may have moved.
+  </p>
+  <p>
+    <a href="/">Go home</a> &middot; <a href="/blog/">Browse posts</a> &middot;{' '}
+    <a href="/search/">Search</a>
+  </p>
+</BaseLayout>

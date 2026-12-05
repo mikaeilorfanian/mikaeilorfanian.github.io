@@ -1,0 +1,33 @@
+---
+import type { BlogPost } from '../utils/posts';
+import { formatDate, getReadingTime, slugifyTag } from '../utils/posts';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const readingTime = getReadingTime(post.body);
+---
+
+<article class="post-item">
+  <h3 class="post-item-title">
+    <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+    {post.data.draft && <span class="draft-badge">Draft</span>}
+  </h3>
+  <div class="post-meta">
+    <time datetime={post.data.pubDate.toISOString()}>
+      {formatDate(post.data.pubDate)}
+    </time>
+    <span>&middot;</span>
+    <span>{readingTime}</span>
+  </div>
+  <p class="post-excerpt">{post.data.description}</p>
+  {post.data.tags.length > 0 && (
+    <div class="tag-list">
+      {post.data.tags.map((tag) => (
+        <a class="tag" href={`/tags/${slugifyTag(tag)}/`}>#{tag}</a>
+      ))}
+    </div>
+  )}
+</article>

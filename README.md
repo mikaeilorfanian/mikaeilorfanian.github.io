@@ -1,56 +1,57 @@
-# Chirpy Starter
+# Unc Knowledge
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+Minimalist personal blog built with [Astro](https://astro.build) and deployed for free on GitHub Pages at `https://mikaeilorfanian.github.io`.
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+## Features
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+- Minimalist responsive typography with light & dark mode (system-aware + persistent toggle)
+- Syntax highlighting via Shiki (dual light/dark themes) + one-click Copy buttons
+- Full-text client-side search powered by [Pagefind](https://pagefind.app/) (shortcut: press `/`)
+- Auto-calculated reading time & Table of Contents per post
+- Tags index, filtered tag pages, paginated blog feed, and yearly archive
+- Draft post support (`draft: true` shows locally in dev, hidden in production builds)
+- RSS feed (`/rss.xml`), XML sitemap (`/sitemap-index.xml`), and SEO/Open Graph meta tags
+- About & Projects pages
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
+## Local Development
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```bash
+# Install dependencies
+npm install
+
+# Start dev server (includes draft posts)
+npm run dev
+
+# Build production site + Pagefind search index
+npm run build
+
+# Preview production build (including working search)
+npm run preview
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+## Writing a New Post
 
-## Prerequisites
+Create a `.md` file in `src/content/blog/`:
 
-Follow the instructions in the [Jekyll Docs](https://jekyllrb.com/docs/installation/) to complete the installation of
-the basic environment. [Git](https://git-scm.com/) also needs to be installed.
+```markdown
+---
+title: My Post Title
+description: Short summary of the post.
+pubDate: 2026-12-05
+tags:
+  - topic
+draft: false
+---
 
-## Installation
-
-Sign in to GitHub and [**use this template**][use-template] to generate a brand new repository and name it
-`USERNAME.github.io`, where `USERNAME` represents your GitHub username.
-
-Then clone it to your local machine and run:
-
-```console
-$ bundle
+Write your post in Markdown here.
 ```
 
-## Usage
+## Publishing to GitHub Pages
 
-Please see the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy#documentation).
-
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[use-template]: https://github.com/cotes2020/chirpy-starter/generate
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+1. Create a public GitHub repository named **`mikaeilorfanian.github.io`**:
+   ```bash
+   gh repo create mikaeilorfanian.github.io --public --source=. --remote=origin --push
+   ```
+   *(Or create it on github.com and push `main` to `origin`.)*
+2. On GitHub, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+3. Every push to `main` automatically builds and publishes to `https://mikaeilorfanian.github.io`.

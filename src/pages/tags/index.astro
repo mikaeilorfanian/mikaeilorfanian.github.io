@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTags, getPublishedPosts } from '../../utils/posts';
+
+const posts = await getPublishedPosts();
+const tags = getAllTags(posts);
+---
+
+<BaseLayout title="Tags" description="Browse all topics on Unc Knowledge.">
+  <h1>Tags</h1>
+  <p style="color: var(--fg-muted); margin-top: 0;">
+    Browse posts by topic ({tags.length} {tags.length === 1 ? 'tag' : 'tags'}).
+  </p>
+
+  {tags.length === 0 ? (
+    <p style="color: var(--fg-muted);">No tags yet.</p>
+  ) : (
+    <div class="tag-list" style="margin-top: 1.5rem; gap: 0.6rem;">
+      {tags.map((tag) => (
+        <a
+          class="tag"
+          href={`/tags/${tag.slug}/`}
+          style="font-size: 0.9rem; padding: 0.3rem 0.75rem;"
+        >
+          <span>#{tag.name}</span>
+          <span style="color: var(--fg-faint);">({tag.count})</span>
+        </a>
+      ))}
+    </div>
+  )}
+</BaseLayout>

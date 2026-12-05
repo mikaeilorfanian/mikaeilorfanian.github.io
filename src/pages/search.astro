@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search" description="Search all posts on Unc Knowledge.">
+  <h1>Search</h1>
+  <p class="search-intro">
+    Search across all published posts by title, content, or tag.
+  </p>
+
+  <div id="search" class="search-container"></div>
+  <p id="search-fallback" class="search-fallback" hidden>
+    Search index is generated during <code>npm run build</code>. Run
+    <code>npm run build &amp;&amp; npm run preview</code> to test full-text search locally.
+  </p>
+</BaseLayout>
+
+<style>
+  .search-intro {
+    color: var(--fg-muted);
+    margin: 0 0 1.5rem;
+  }
+
+  .search-container {
+    min-height: 160px;
+  }
+
+  .search-fallback {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/pagefind/pagefind-ui.css';
+    document.head.appendChild(link);
+
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js';
+    script.onload = function () {
+      if (typeof window.PagefindUI === 'function') {
+        new window.PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          showImages: false,
+        });
+        setTimeout(function () {
+          const input = document.querySelector('#search input');
+          if (input) input.focus();
+        }, 50);
+      }
+    };
+    script.onerror = function () {
+      const fallback = document.getElementById('search-fallback');
+      if (fallback) fallback.hidden = false;
+    };
+    document.body.appendChild(script);
+  })();
+</script>

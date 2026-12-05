@@ -1,0 +1,108 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import {
+  formatDate,
+  getPublishedPosts,
+  getReadingTime,
+  slugifyTag,
+  type BlogPost,
+} from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newerPost: index > 0 ? posts[index - 1] : null,
+      olderPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  newerPost: BlogPost | null;
+  olderPost: BlogPost | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content, headings } = await render(post);
+const readingTime = getReadingTime(post.body);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  tags={post.data.tags}
+>
+  <article data-pagefind-body>
+    <header class="post-header">
+      <h1>
+        {post.data.title}
+        {post.data.draft && <span class="draft-badge">Draft</span>}
+      </h1>
+
+      <div class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {formatDate(post.data.pubDate)}
+        </time>
+        {post.data.updatedDate && (
+          <>
+            <span>&middot;</span>
+            <span>
+              Updated{' '}
+              <time datetime={post.data.updatedDate.toISOString()}>
+                {formatDate(post.data.updatedDate)}
+              </time>
+            </span>
+          </>
+        )}
+        <span>&middot;</span>
+        <span>{readingTime}</span>
+      </div>
+
+      {post.data.tags.length > 0 && (
+        <div class="tag-list" style="margin-top: 0.75rem;">
+          {post.data.tags.map((tag) => (
+            <a class="tag" href={`/tags/${slugifyTag(tag)}/`} data-pagefind-filter="tag">
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <TableOfContents headings={headings} />
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {(olderPost || newerPost) && (
+    <nav class="post-nav" aria-label="Post navigation">
+      <div>
+        {olderPost && (
+          <a class="post-nav-link" href={`/blog/${olderPost.id}/`}>
+            <span class="post-nav-label">&larr; Previous</span>
+            <span>{olderPost.data.title}</span>
+          </a>
+        )}
+      </div>
+      <div>
+        {newerPost && (
+          <a class="post-nav-link next" href={`/blog/${newerPost.id}/`}>
+            <span class="post-nav-label">Next &rarr;</span>
+            <span>{newerPost.data.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )}
+</BaseLayout>
