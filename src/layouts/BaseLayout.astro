@@ -90,6 +90,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
     <Footer />
 
     <script is:inline>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then(function (registrations) {
+            registrations.forEach(function (registration) {
+              registration.unregister();
+            });
+          })
+          .catch(function () {});
+      }
+
       document.addEventListener('DOMContentLoaded', function () {
         const blocks = document.querySelectorAll('.prose pre.astro-code');
         blocks.forEach(function (pre) {
