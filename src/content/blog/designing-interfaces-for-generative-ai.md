@@ -9,6 +9,8 @@ tags:
 draft: false
 ---
 
+## The UX of LLMs needs to improve
+
 One of my main interests is the UI/UX of gen AI-based apps. Surprisingly, very little has been done on this front by big labs! What we have is something Slack has had for 10+ years.
 
 UI/UX challenges are due to the text in/out interface of LLMs. OpenAI's Skydive is a glimpse of what the new UX will look like, but it's still not addressing several problems.
