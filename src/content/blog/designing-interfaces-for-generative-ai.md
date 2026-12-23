@@ -31,4 +31,4 @@ agentbahn is an all-in-one app that enables several ways of using LLMs to automa
 
 Some features will look familiar, but completely different than the tools we're used to working with these days. Some features will look alien at first because LLMs are alien tech!
 
-agentbahn will be out in alpha in a couple of weeks. Follow me on [X](https://x.com/mikaeilo) to get notified.
+agentbahn will be out in alpha in a few weeks. Follow me on [X](https://x.com/mikaeilo) to get notified.
