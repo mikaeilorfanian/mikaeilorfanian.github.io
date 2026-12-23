@@ -6,15 +6,8 @@ const posts = await getPublishedPosts();
 const tags = getAllTags(posts);
 ---
 
-<BaseLayout title="Tags" description="Browse all topics on Unc Knowledge.">
-  <h1>Tags</h1>
-  <p style="color: var(--fg-muted); margin-top: 0;">
-    Browse posts by topic ({tags.length} {tags.length === 1 ? 'tag' : 'tags'}).
-  </p>
-
-  {tags.length === 0 ? (
-    <p style="color: var(--fg-muted);">No tags yet.</p>
-  ) : (
+<BaseLayout title="Tags">
+  {tags.length > 0 && (
     <div class="tag-list" style="margin-top: 1.5rem; gap: 0.6rem;">
       {tags.map((tag) => (
         <a

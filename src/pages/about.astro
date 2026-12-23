@@ -3,29 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../site.config';
 ---
 
-<BaseLayout title="About" description={`About ${SITE.author} and ${SITE.title}.`}>
-  <h1>About</h1>
+<BaseLayout title="About">
   <div class="prose">
     <p>
-      Welcome to <strong>{SITE.title}</strong> — a minimalist personal blog by{' '}
-      <strong>{SITE.author}</strong>.
+      X:{' '}
+      <a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">@{SITE.xUsername}</a>
     </p>
-    <p>
-      This is where I write down engineering lessons, mental models, and practical notes
-      worth keeping around. Edit this page anytime in <code>src/pages/about.astro</code>.
-    </p>
-
-    <h2>Links</h2>
-    <ul>
-      <li>
-        GitHub:{' '}
-        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-          @{SITE.githubUsername}
-        </a>
-      </li>
-      <li>
-        RSS Feed: <a href="/rss.xml">/rss.xml</a>
-      </li>
-    </ul>
   </div>
 </BaseLayout>

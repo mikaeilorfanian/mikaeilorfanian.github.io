@@ -2,36 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Search" description="Search all posts on Unc Knowledge.">
-  <h1>Search</h1>
-  <p class="search-intro">
-    Search across all published posts by title, content, or tag.
-  </p>
-
+<BaseLayout title="Search">
   <div id="search" class="search-container"></div>
-  <p id="search-fallback" class="search-fallback" hidden>
-    Search index is generated during <code>npm run build</code>. Run
-    <code>npm run build &amp;&amp; npm run preview</code> to test full-text search locally.
-  </p>
 </BaseLayout>
 
 <style>
-  .search-intro {
-    color: var(--fg-muted);
-    margin: 0 0 1.5rem;
-  }
-
   .search-container {
     min-height: 160px;
-  }
-
-  .search-fallback {
-    padding: 1rem 1.15rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--bg-subtle);
-    color: var(--fg-muted);
-    font-size: 0.92rem;
   }
 </style>
 
@@ -56,10 +33,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           if (input) input.focus();
         }, 50);
       }
-    };
-    script.onerror = function () {
-      const fallback = document.getElementById('search-fallback');
-      if (fallback) fallback.hidden = false;
     };
     document.body.appendChild(script);
   })();

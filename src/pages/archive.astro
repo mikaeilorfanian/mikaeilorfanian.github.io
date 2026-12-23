@@ -19,12 +19,7 @@ for (const post of posts) {
 const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
 ---
 
-<BaseLayout title="Archive" description="All posts on Unc Knowledge grouped by year.">
-  <h1>Archive</h1>
-  <p style="color: var(--fg-muted); margin: 0 0 2rem;">
-    {posts.length} {posts.length === 1 ? 'post' : 'posts'} in total.
-  </p>
-
+<BaseLayout title="Archive">
   {years.map((year) => {
     const yearPosts = postsByYear.get(year) ?? [];
     return (

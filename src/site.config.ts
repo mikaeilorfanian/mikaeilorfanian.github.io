@@ -1,9 +1,11 @@
 export const SITE = {
   title: 'Unc Knowledge',
-  description: 'Notes, engineering insights, and hard-earned lessons.',
+  description: '',
   author: 'Mikaeil Orfanian',
   githubUsername: 'mikaeilorfanian',
   githubUrl: 'https://github.com/mikaeilorfanian',
+  xUsername: 'mikaeilo',
+  xUrl: 'https://x.com/mikaeilo',
   url: 'https://mikaeilorfanian.github.io',
   postsPerPage: 10,
   recentPostsCount: 5,

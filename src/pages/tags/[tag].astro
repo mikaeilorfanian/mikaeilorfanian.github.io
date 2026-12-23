@@ -31,10 +31,7 @@ interface Props {
 const { tagName, posts } = Astro.props;
 ---
 
-<BaseLayout
-  title={`#${tagName}`}
-  description={`Posts tagged "${tagName}" on Unc Knowledge.`}
->
+<BaseLayout title={`#${tagName}`}>
   <p style="margin: 0 0 0.5rem; font-size: 0.88rem;">
     <a href="/tags/">&larr; All tags</a>
   </p>
